@@ -7,3 +7,39 @@ Content-Type: application/json
   "url": "testUrl",
   "likes": 10
 }
+
+###
+
+POST http://localhost:3001/api/blogs
+Content-Type: application/json
+
+{
+  "title": "The NSA Files: Global Surveillance Disclosures",
+  "author": "Edward Snowden",
+  "url": "https://example.com/snowden-nsa-disclosures",
+  "likes": 95
+}
+
+###
+
+POST http://localhost:3001/api/blogs
+Content-Type: application/json
+
+{
+  "title": "Vault 7: CIA Hacking Tools Exposed",
+  "author": "WikiLeaks",
+  "url": "https://example.com/vault-7-leaks",
+  "likes": 64
+}
+
+###
+
+POST http://localhost:3001/api/blogs
+Content-Type: application/json
+
+{
+  "title": "The Pentagon Papers and Whistleblowing History",
+  "author": "Daniel Ellsberg",
+  "url": "https://example.com/pentagon-papers",
+  "likes": 81
+}

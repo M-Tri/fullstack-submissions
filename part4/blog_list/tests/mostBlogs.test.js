@@ -75,17 +75,13 @@ describe('most blogs', () => {
 
   test('when list has only one blog, return it', () => {
     const result = listHelper.mostBlogs(listWithOneBlog)
-    const authorName = result[0]
-    const authorTotalBlogs = result[1]
-    assert.strictEqual(authorName, 'Edsger W. Dijkstra')
-    assert.strictEqual(authorTotalBlogs, 1)
+    assert.strictEqual(result.author, 'Edsger W. Dijkstra')
+    assert.strictEqual(result.blogs, 1)
   })
 
-  test('of a bigger list, return author with most blogs', () => {
+  test('of a bigger list, return author and number of blogs', () => {
     const result = listHelper.mostBlogs(blogs)
-    const authorName = result[0]
-    const authorTotalBlogs = result[1]
-    assert.strictEqual(authorName, 'Robert C. Martin')
-    assert.strictEqual(authorTotalBlogs, 3)
+    assert.strictEqual(result.author, 'Robert C. Martin')
+    assert.strictEqual(result.blogs, 3)
   })
 })

@@ -34,7 +34,8 @@ const mostBlogs = (blogs) => {
   const authorToNumOfBlogsList = Object.entries(authorToNumOfBlogs)
   const sortedBlogs = orderBy(authorToNumOfBlogsList, 1, 'desc')
   const authorMostBlogs = sortedBlogs[0]
-  return authorMostBlogs
+  const authorMostBlogsToObject = { 'author': authorMostBlogs[0], 'blogs': authorMostBlogs[1]}
+  return authorMostBlogsToObject
 }
 
 module.exports = {

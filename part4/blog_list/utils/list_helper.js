@@ -1,4 +1,4 @@
-const {countBy, orderBy} = require('lodash')
+const {countBy, orderBy, groupBy, mapValues, sumBy} = require('lodash')
 
 const dummy = (blogs) => {
   return 1
@@ -38,9 +38,23 @@ const mostBlogs = (blogs) => {
   return authorMostBlogsToObject
 }
 
+const mostLikes = (blogs) => {
+  if (blogs.length === 0) {
+    return null
+  }
+  const groupedByAuthor = groupBy(blogs, 'author')
+  const authorToNumOfLikes = mapValues(groupedByAuthor, group => sumBy(group, 'likes'))
+  const authorToNumOfLikesList = Object.entries(authorToNumOfLikes)
+  const sortedLikes = orderBy(authorToNumOfLikesList, 1, 'desc')
+  const authorMostLikes = sortedLikes[0]
+  const authorMostLikesToObject = { 'author': authorMostLikes[0], 'likes': authorMostLikes[1]}
+  return authorMostLikesToObject
+}
+
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
-  mostBlogs
+  mostBlogs,
+  mostLikes
 }

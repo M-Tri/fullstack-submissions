@@ -1,3 +1,5 @@
+const {countBy, orderBy} = require('lodash')
+
 const dummy = (blogs) => {
   return 1
 }
@@ -24,8 +26,20 @@ const favoriteBlog = (blogs) => {
   return favoriteBlog
 }
 
+const mostBlogs = (blogs) => {
+  if (blogs.length === 0) {
+    return null
+  }
+  const authorToNumOfBlogs = countBy(blogs, 'author')
+  const authorToNumOfBlogsList = Object.entries(authorToNumOfBlogs)
+  const sortedBlogs = orderBy(authorToNumOfBlogsList, 1, 'desc')
+  const authorMostBlogs = sortedBlogs[0]
+  return authorMostBlogs
+}
+
 module.exports = {
   dummy,
   totalLikes,
-  favoriteBlog
+  favoriteBlog,
+  mostBlogs
 }

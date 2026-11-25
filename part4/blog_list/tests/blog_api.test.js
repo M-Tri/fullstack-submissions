@@ -25,6 +25,14 @@ test('all blogs are returned', async () => {
   assert.strictEqual(response.body.length, helper.initialBlogs.length)
 })
 
+test('unique identifier property of the blog posts is named id', async () => {
+  const response = await api.get('/api/blogs')
+  for (const blog of response.body) {
+    assert.ok(blog.id)
+    assert.ok(!('_id' in blog))
+  }
+})
+
 after(async () => {
   await mongoose.connection.close()
 })

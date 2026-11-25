@@ -56,7 +56,14 @@ const blogsInDb = async () => {
   return blogs.map(blog => blog.toJSON())
 }
 
+const blogsAsJSON = (initialBlogs) =>
+  initialBlogs.map(({_id, __v, ...rest}) => ({
+    id: _id,
+    ...rest,
+  }))
+
 module.exports = {
     initialBlogs,
-    blogsInDb
+    blogsInDb,
+    blogsAsJSON
 }

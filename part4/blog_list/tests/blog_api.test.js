@@ -60,7 +60,7 @@ describe('verify default value for the likes property', () => {
     await Blog.deleteMany({})
   })
 
-  test('create a new post', async () => {
+  test('create a new post with no like', async () => {
     await api
       .post('/api/blogs')
       .send(helper.blogWithNoLikes[0])
@@ -70,6 +70,45 @@ describe('verify default value for the likes property', () => {
     const response = await api.get('/api/blogs')
     assert.strictEqual(response.body.length, 1)
     assert.deepStrictEqual(response.body[0].likes, 0)
+  })
+})
+
+//Command: npm test -- --test-name-pattern="verify response for a missing title or an url properties" tests/blog_api.test.js
+describe('verify response for a missing title or an url properties', () => {
+  beforeEach(async () => {
+    await Blog.deleteMany({})
+  })
+
+  test('create a new post with no title', async () => {
+    await api
+      .post('/api/blogs')
+      .send(helper.blogWithNoTitle[0])
+      .expect(400)
+      .expect('Content-Type', /application\/json/)
+  })
+
+  test('create a new post with empty title', async () => {
+    await api
+      .post('/api/blogs')
+      .send(helper.blogWithEmptyTitle[0])
+      .expect(400)
+      .expect('Content-Type', /application\/json/)
+  })
+
+  test('create a new post with no url', async () => {
+    await api
+      .post('/api/blogs')
+      .send(helper.blogWithNoUrl[0])
+      .expect(400)
+      .expect('Content-Type', /application\/json/)
+  })
+
+  test('create a new post with empty url', async () => {
+    await api
+      .post('/api/blogs')
+      .send(helper.blogWithEmptyUrl[0])
+      .expect(400)
+      .expect('Content-Type', /application\/json/)
   })
 })
 

@@ -112,6 +112,25 @@ describe('verify response for a missing title or an url properties', () => {
   })
 })
 
+//Command: npm test -- --test-name-pattern="deletion of a blog" tests/blog_api.test.js
+describe('deletion of a blog', () => {
+  beforeEach(async () => {
+    await Blog.deleteMany({})
+    await Blog.insertMany(helper.initialBlogs)
+  })
+  
+  test('verify selected blog is deleted', async () => {
+    await api
+      .delete(`/api/blogs/${helper.initialBlogs[0]._id}`)
+      .expect(204)
+
+    const blogs = await Blog.find({})
+    assert.strictEqual(blogs.length, helper.initialBlogs.length - 1)
+    const blogDeleted = await Blog.findById(helper.initialBlogs[0]._id)
+    assert.strictEqual(blogDeleted, null)
+  })
+})
+
 after(async () => {
   await mongoose.connection.close()
 })

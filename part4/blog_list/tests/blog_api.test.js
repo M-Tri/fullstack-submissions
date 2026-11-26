@@ -131,6 +131,31 @@ describe('deletion of a blog', () => {
   })
 })
 
+//Command: npm test -- --test-name-pattern="update an individual blog" tests/blog_api.test.js
+describe('update an individual blog', () => {
+  beforeEach(async () => {
+    await Blog.deleteMany({})
+    await Blog.create(helper.initialBlogs[0])
+  })
+
+  test("verify blog is updated", async () => {
+    const blog =  {
+      "title": "New title",
+      "author": "New author",
+      "url": "https://example.com",
+      "likes": 42
+    }
+
+    await api
+      .put(`/api/blogs/${helper.initialBlogs[0]._id}`)
+      .send(blog)
+      .expect(200)
+
+    const blogUpdated = await Blog.findById(helper.initialBlogs[0]._id)
+    assert.strictEqual(blogUpdated.likes, 42)
+  })
+})
+
 after(async () => {
   await mongoose.connection.close()
 })

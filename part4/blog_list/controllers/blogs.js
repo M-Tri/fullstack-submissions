@@ -18,4 +18,21 @@ blogsRouter.delete('/:id', async (request, response) => {
   response.status(204).end()
 })
 
+blogsRouter.put('/:id', async (request, response) => {
+  const { title, author, url, likes } = request.body
+  const blogToChange = await Blog.findById(request.params.id)
+
+  if (!blogToChange) {
+    return response.status(404).end()
+  }
+
+  blogToChange.title = title
+  blogToChange.author = author
+  blogToChange.url = url
+  blogToChange.likes = likes 
+
+  const updatedBlog = await blogToChange.save()
+  return response.json(updatedBlog)
+  })  
+
 module.exports = blogsRouter

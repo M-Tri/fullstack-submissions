@@ -43,3 +43,15 @@ Content-Type: application/json
   "url": "https://example.com/pentagon-papers",
   "likes": 81
 }
+
+###
+
+PUT http://localhost:3001/api/blogs/6b013fdfaa1327dc1ed0f144
+Content-Type: application/json
+
+{
+  "title": "New title",
+  "author": "New author",
+  "url": "https://example.com",
+  "likes": 42
+}

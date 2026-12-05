@@ -15,5 +15,6 @@ Content-Type: application/json
 {
   "username": "sab",
   "name": "user2name",
-  "password": "p"
+  "password": "passme",
+  "blogs":["6b1474e31fa2e9e69ca28298"]
 }

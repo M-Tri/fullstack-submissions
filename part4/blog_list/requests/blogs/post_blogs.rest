@@ -41,7 +41,8 @@ Content-Type: application/json
   "title": "The Pentagon Papers and Whistleblowing History",
   "author": "Daniel Ellsberg",
   "url": "https://example.com/pentagon-papers",
-  "likes": 81
+  "likes": 81,
+  "user":"6b1410a1dc38f58ef76e0284"
 }
 
 ###

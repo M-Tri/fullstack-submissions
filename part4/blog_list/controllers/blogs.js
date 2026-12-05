@@ -2,7 +2,7 @@ const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
 
 blogsRouter.get('/', async (request, response) => {
-  const blogs = await Blog.find({})
+  const blogs = await Blog.find({}).populate('user')
   response.json(blogs)
 })
 
@@ -29,7 +29,7 @@ blogsRouter.put('/:id', async (request, response) => {
   blogToChange.title = title
   blogToChange.author = author
   blogToChange.url = url
-  blogToChange.likes = likes 
+  blogToChange.likes = likes
 
   const updatedBlog = await blogToChange.save()
   return response.json(updatedBlog)

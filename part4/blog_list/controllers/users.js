@@ -2,8 +2,14 @@ const bcrypt = require('bcrypt')
 const usersRouter = require('express').Router()
 const User = require('../models/user')
 
-usersRouter.post('/', async (request, response) => {
+usersRouter.post('/', async (request, response, next) => {
   const { username, name, password } = request.body
+
+  if (!password || password.length < 3) {
+  const error = new Error(`password \`${password}\` must be at least 3 characters long`)
+  error.name = 'ValidationError'
+  return next(error)
+}
 
   const saltRounds = 10
   const passwordHash = await bcrypt.hash(password, saltRounds)

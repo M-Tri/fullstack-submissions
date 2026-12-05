@@ -6,3 +6,14 @@ Content-Type: application/json
   "name": "oneName",
   "password": "newPass"
 }
+
+###
+
+POST http://localhost:3001/api/users
+Content-Type: application/json
+
+{
+  "username": "sab",
+  "name": "user2name",
+  "password": "p"
+}

@@ -1,5 +1,18 @@
 POST http://localhost:3001/api/blogs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNhYiIsImlkIjoiNmIxNDc3ODY0MWU2MDI2NTNjYjcxNWMzIiwiaWF0IjoxNzk2NTc3NjAwLCJleHAiOjE3OTY1ODEyMDB9.JRbgpn7gezZlVf6TDLAhq61m0h57jGttp-0Q3oHkJaU
+
+{
+  "title": "New one coming soon",
+  "author": "Daniel Ellsberg",
+  "url": "https://example.com/pentagon-papers",
+  "likes": 81
+}
+
+###
+
+POST http://localhost:3001/api/blogs
+Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNhYiIsImlkIjoiNmIxNDc3ODY0MWU2MDI2NTNjYjcxNWMzIiwiaWF0IjoxNzk2NTc1Mjg3fQ.xL3iVf1h-vi8dBEi02sjV4LCFVzuzhl2dx7vG3MdwkQ
 
 {

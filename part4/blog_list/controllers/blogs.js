@@ -27,6 +27,8 @@ blogsRouter.post('/', async (request, response) => {
     return response.status(400).json({ error: 'UserId missing or not valid' })
   }
 
+  request.body.user = user
+
   const blog = new Blog(request.body)
 
   const result = await blog.save()

@@ -1,48 +1,11 @@
-post http://localhost:3001/api/blogs
-Content-Type: application/json
-
-{
-  "title": "TestTitle",
-  "author": "TestAuthor",
-  "url": "testUrl",
-  "likes": 10
-}
-
-###
-
 POST http://localhost:3001/api/blogs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNhYiIsImlkIjoiNmIxNDc3ODY0MWU2MDI2NTNjYjcxNWMzIiwiaWF0IjoxNzk2NTc1Mjg3fQ.xL3iVf1h-vi8dBEi02sjV4LCFVzuzhl2dx7vG3MdwkQ
 
 {
-  "title": "The NSA Files: Global Surveillance Disclosures",
-  "author": "Edward Snowden",
-  "url": "https://example.com/snowden-nsa-disclosures",
-  "likes": 95
-}
-
-###
-
-POST http://localhost:3001/api/blogs
-Content-Type: application/json
-
-{
-  "title": "Vault 7: CIA Hacking Tools Exposed",
-  "author": "WikiLeaks",
-  "url": "https://example.com/vault-7-leaks",
-  "likes": 64
-}
-
-###
-
-POST http://localhost:3001/api/blogs
-Content-Type: application/json
-
-{
-  "title": "The Pentagon Papers and Whistleblowing History",
+  "title": "New one coming soon",
   "author": "Daniel Ellsberg",
   "url": "https://example.com/pentagon-papers",
   "likes": 81,
   "user":"6b1410a1dc38f58ef76e0284"
 }
-
-###

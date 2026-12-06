@@ -28,8 +28,28 @@ blogsRouter.post('/', async (request, response) => {
 })
 
 blogsRouter.delete('/:id', async (request, response) => {
+  const decodedToken = jwt.verify(request.token, process.env.SECRET)
+  if (!decodedToken.id) {
+    return response.status(401).json({ error: 'token invalid' })
+  }
+  const user = await User.findById(decodedToken.id)
+
+  if (!user) {
+    return response.status(400).json({ error: 'UserId missing or not valid' })
+  }
+
+  const blogToBeDeleted = await Blog.findById(request.params.id)
+
+  if (!blogToBeDeleted) {
+    return response.status(204).end()
+  }
+
+  if (blogToBeDeleted.user.toString() !== user.id.toString()) {
+    return response.status(400).json({ error: 'User is not the creator of this blog' })
+  }
+
   await Blog.findByIdAndDelete(request.params.id)
-  response.status(204).end()
+  return response.status(204).end()
 })
 
 blogsRouter.put('/:id', async (request, response) => {

@@ -1,12 +1,11 @@
 const bcrypt = require('bcrypt')
 const User = require('../models/user')
 const assert = require('node:assert')
-const { describe, test, after, beforeEach, before } = require('node:test')
+const { describe, test, after, beforeEach } = require('node:test')
 const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
 const helper = require('./test_helper')
-const Blog = require('../models/blog')
 
 const api = supertest(app)
 
@@ -59,7 +58,7 @@ describe('User api test : when there is initially one user in db', () => {
       .expect(400)
       .expect('Content-Type', /application\/json/)
 
-    
+
     assert(result.body.error.includes('expected `username` to be unique'))
 
     const usersAtEnd = await helper.usersInDb()
@@ -82,7 +81,7 @@ describe('User api test : when there is initially one user in db', () => {
       .expect('Content-Type', /application\/json/)
 
     assert(result.body.error.includes(`Path \`username\` (\`${newUser.username}\`, length 2) is shorter than the minimum allowed length (3)`))
-    
+
     //No new blogs are added
     const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)

@@ -1,13 +1,11 @@
-const jwt = require('jsonwebtoken')
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
-const User = require('../models/user')
 const middlewarer = require('../utils/middleware.js')
 const userExtractor = middlewarer.userExtractor
 
 blogsRouter.get('/', async (request, response) => {
   const blogs = await Blog.find({}).populate('user')
-  
+
   response.json(blogs)
 })
 
@@ -25,7 +23,7 @@ blogsRouter.delete('/:id', userExtractor, async (request, response) => {
   const user = request.user
 
   const blogToBeDeleted = await Blog.findById(request.params.id)
-  
+
   if (!blogToBeDeleted) {
     return response.status(204).end()
   }
@@ -59,6 +57,6 @@ blogsRouter.put('/:id', userExtractor, async (request, response) => {
   const updatedBlog = await blogToChange.save()
 
   return response.json(updatedBlog)
-  })  
+})
 
 module.exports = blogsRouter

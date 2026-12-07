@@ -1,5 +1,5 @@
 const assert = require('node:assert')
-const { describe, test, after, beforeEach, before } = require('node:test')
+const { describe, test, after, beforeEach } = require('node:test')
 const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
@@ -11,7 +11,7 @@ const api = supertest(app)
 
 //Command: npm test -- --test-name-pattern="verify blogs number and id property uniqueness" tests/blog_api.test.js
 describe('verify blogs number and id property uniqueness', () => {
-    beforeEach(async () => {
+  beforeEach(async () => {
     await Blog.deleteMany({})
     await Blog.insertMany(helper.initialBlogs)
   })
@@ -45,7 +45,7 @@ describe('verify POST request', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
     await User.deleteMany({})
-    
+
     const credentials = { username: 'sab', password: 'passme' }
     user = await helper.createUser(credentials.username, credentials.password)
     token = await helper.getToken(credentials.username, credentials.password)
@@ -58,7 +58,7 @@ describe('verify POST request', () => {
       .set('Authorization', `Bearer ${token}`)
       .expect(201)
       .expect('Content-Type', /application\/json/)
-    
+
     const response = await api.get('/api/blogs')
     assert.strictEqual(response.body.length, 1)
     const { id, user: returnedUser, ...blogProperties } = response.body[0]
@@ -76,7 +76,7 @@ describe('verify default value for the likes property', () => {
   beforeEach(async () => {
     await Blog.deleteMany({})
     await User.deleteMany({})
-    
+
     const credentials = { username: 'sab', password: 'passme' }
     user = await helper.createUser(credentials.username, credentials.password)
     token = await helper.getToken(credentials.username, credentials.password)
@@ -109,11 +109,11 @@ describe('verify default value for the likes property', () => {
 describe('verify response for a missing title or an url properties', () => {
   let token = null
   let user = null
-  
+
   beforeEach(async () => {
     await Blog.deleteMany({})
     await User.deleteMany({})
-    
+
     const credentials = { username: 'sab', password: 'passme' }
     user = await helper.createUser(credentials.username, credentials.password)
     token = await helper.getToken(credentials.username, credentials.password)
@@ -201,8 +201,8 @@ describe('update an individual blog', () => {
     await Blog.insertMany(blogs)
   })
 
-  test("verify blog is updated", async () => {
-    const blog =  ({ ...helper.initialBlogs[0], title : "newTitleForTesting", likes: 42})
+  test('verify blog is updated', async () => {
+    const blog =  ({ ...helper.initialBlogs[0], title : 'newTitleForTesting', likes: 42 })
 
     await api
       .put(`/api/blogs/${helper.initialBlogs[0]._id}`)
@@ -212,7 +212,7 @@ describe('update an individual blog', () => {
 
     const blogUpdated = await Blog.findById(helper.initialBlogs[0]._id)
     assert.strictEqual(blogUpdated.likes, 42)
-    assert.strictEqual(blogUpdated.title, "newTitleForTesting")
+    assert.strictEqual(blogUpdated.title, 'newTitleForTesting')
   })
 })
 

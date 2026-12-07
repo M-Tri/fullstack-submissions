@@ -23,9 +23,9 @@ usersRouter.post('/', async (request, response, next) => {
     username,
     name,
     passwordHash,
-    blogs, 
+    blogs,
   }).save()
-  
+
   const savedUser = await user.populate('blogs')
 
   response.status(201).json(savedUser)

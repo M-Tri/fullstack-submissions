@@ -25,9 +25,13 @@ blogsRouter.delete('/:id', userExtractor, async (request, response) => {
   const user = request.user
 
   const blogToBeDeleted = await Blog.findById(request.params.id)
-
+  
   if (!blogToBeDeleted) {
     return response.status(204).end()
+  }
+
+  if (!blogToBeDeleted.user) {
+    return response.status(400).json({ error: 'Blog "user" property does not exist or invalid' })
   }
 
   if (blogToBeDeleted.user.toString() !== user.id.toString()) {
@@ -39,7 +43,7 @@ blogsRouter.delete('/:id', userExtractor, async (request, response) => {
   return response.status(204).end()
 })
 
-blogsRouter.put('/:id', async (request, response) => {
+blogsRouter.put('/:id', userExtractor, async (request, response) => {
   const { title, author, url, likes } = request.body
   const blogToChange = await Blog.findById(request.params.id)
 

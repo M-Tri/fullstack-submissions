@@ -10,7 +10,7 @@ const Blog = require('../models/blog')
 
 const api = supertest(app)
 
-// npm test -- --test-name-pattern="when there is initially one user in db" tests/user_api.test.js
+// npm test -- --test-name-pattern="creation succeeds with a fresh username" tests/user_api.test.js
 describe('User api test : when there is initially one user in db', () => {
   beforeEach(async () => {
 
